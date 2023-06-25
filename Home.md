@@ -39,11 +39,11 @@
   - Seleniumを使用した統合テストを行う
 - 処理概要
   - このジョブでは以下のコンテナーが存在している
-    - Jobコンテナー（クライアント側）
+    - Jobコンテナー（クライアント側）：以下内包
       - Google Chrome
       - ChromeDriver
       - Selenium
-    - Serviceコンテナー（サーバー側）
+    - Serviceコンテナー（サーバー側）：以下内包
       - Deploy先のコンテナーイメージ
       - ビルド成果物
   - Jobコンテナー（クライアント側）からServiceコンテナー（サーバー側）へChromeDriverを介して接続し、Seleniumによる統合テストを実行する
