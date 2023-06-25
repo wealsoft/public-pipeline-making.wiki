@@ -27,10 +27,11 @@
 - このジョブの目的
   - integration_testジョブを実行するための準備ジョブ（Serviceコンテナー（サーバー側）のビルド）
 - 処理概要
-  - 以下を含めたServiceコンテナーイメージをビルドして、DockerHubへプッシュする
+  - 以下を含めたServiceコンテナーイメージをビルドする
     - ベースイメージ：デプロイ先の環境（GithubPagesならjekyll）
     - ビルド成果物
       - GithubArtifact経由で受け取る
+  - ビルドしたServiceコンテナーイメージをDockerHubへプッシュする
 
 ## integration_testジョブ
 
