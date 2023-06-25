@@ -10,12 +10,12 @@
   - ビルド成果物をGithubArtifactへ一時格納する
   - GithubArtifactへ格納した成果物は統合テスト・デプロイに使用する
 
-## integration_testジョブ
+## setup_integration_testジョブ
 
 - このジョブの目的
+  - integration_testジョブを実行するための準備ジョブ（Jobコンテナー（クライアント側）のビルド）
   - Google Chromeは頻繁にバージョンアップが行われるため、ビルド時に最新のバージョンのものを使用して統合テスト（Seleniumを使用したテスト）を行う必要がある
 - 処理概要
-  - integration_testジョブを実行するための準備ジョブ（Jobコンテナー（クライアント側）のビルド）
   - 以下ミドルウェアをDockerイメージにまとめてビルドする
     - Google Chrome
     - Chrome Driver
@@ -24,12 +24,12 @@
 ## setup_integration_test_for_service_containerジョブ
 
 - このジョブの目的
-  - ビルド成果物をデプロイ先の環境と統合したコンテナーイメージを作成するため
-- 処理概要
   - integration_testジョブを実行するための準備ジョブ（Serviceコンテナー（サーバー側）のビルド）
-  - Github Pagesを想定した準備を行う場合
-    - Github Pagesの場合は`jekyll`と呼ばれるミドルウェア上でファイルがホストされるため、`jekyll`のベースイメージにbuildジョブでビルド成果物をGithub Artifact経由で受け渡して、サービスコンテナー用のコンテナービルドを行う
-    - ビルドしたイメージはDockerHub経由で受け渡しを行う
+- 処理概要
+  - 以下を含めたコンテナーイメージをビルドして、DockerHubへプッシュする
+    - ベースイメージ：デプロイ先の環境（GithubPagesならjekyll）
+    - ビルド成果物
+      - GithubArtifact経由で受け取る
 
 ## integration_testジョブ
 
