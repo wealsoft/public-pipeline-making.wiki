@@ -4,6 +4,11 @@
 
 ## setup_integration_testジョブ
 
+- 以下ミドルウェアをDockerイメージにまとめてビルドする
+  - Google Chrome
+  - Chrome Driver
+  - Selenium
+
 ## integration_testジョブ
 
 ## setup_integration_test_for_service_containerジョブ
